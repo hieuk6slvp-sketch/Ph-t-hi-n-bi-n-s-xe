@@ -4,15 +4,13 @@ from config import VEHICLE_CLASSES, VEHICLE_CONF, VEHICLE_MODEL
 
 
 class VehicleTracker:
-    """Phát hiện xe bằng YOLO26 và gán ID cố định cho mỗi xe."""
-
     def __init__(self):
         self.model = YOLO(VEHICLE_MODEL)
 
     def track(self, frame):
         result = self.model.track(
             frame, persist=True, tracker="bytetrack.yaml",
-            conf=VEHICLE_CONF, verbose=False,
+            conf=VEHICLE_CONF, agnostic_nms=True, verbose=False,
         )[0]
 
         vehicles = []
